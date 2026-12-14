@@ -69,7 +69,7 @@ window.seo=function(page,arg){
   tag('link[rel=canonical]',()=>Object.assign(document.createElement('link'),{rel:'canonical'})).href=canon;
   head.querySelectorAll('link[hreflang]').forEach(l=>l.remove());
   [...Object.keys(LANGS),'x-default'].forEach(c=>{const l=document.createElement('link');l.rel='alternate';l.hreflang=c;
-    l.href=abs(toPath(route,c==='x-default'?'fa':c));head.appendChild(l)});
+    l.href=abs(toPath(route,c==='x-default'?'en':c));head.appendChild(l)});
   meta('property','og:type',type);meta('property','og:site_name',site);meta('property','og:title',title);
   meta('property','og:description',desc);meta('property','og:url',canon);meta('property','og:locale',LOCALE[LANG]||'en_US');
   meta('name','twitter:card',img?'summary_large_image':'summary');

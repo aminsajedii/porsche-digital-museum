@@ -309,7 +309,7 @@ function addLang(code,L){
   UI[code]=L.ui;
   EXTRA_STORIES[code]=Object.fromEntries(FAMILY_ORDER.map((f,i)=>[f,L.stories[i]]));
 }
-let LANG=localStorage.getItem('lang')||'fa';
+let LANG=localStorage.getItem('lang')||'en';
 const isRTL=()=>LANGS[LANG].dir==='rtl';
 const t=k=>UI[LANG][k]??UI.en[k];
 const latin=s=>s.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));

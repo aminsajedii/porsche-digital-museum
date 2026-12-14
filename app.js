@@ -4,11 +4,11 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const url=p=>p.split('/').map(encodeURIComponent).join('/').replace(/%20/g,' ');
 /* Addresses. Opened from disk the museum uses #/page/arg links. Online (GitHub Pages) every page has a
    real address such as /en/model/m12-911-carrera-rs-2-7/ so search engines can index it; links are
-   written as #/… everywhere and rewritten here. Persian lives at the root, other languages under /xx/. */
+   written as #/… everywhere and rewritten here. English lives at the root, other languages under /xx/. */
 const HOSTED=location.protocol!=='file:';
 const BASE=new URL('.',document.baseURI).pathname;
 const slug=s=>String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const langSeg=l=>l==='fa'?'':l.toLowerCase()+'/';
+const langSeg=l=>l==='en'?'':l.toLowerCase()+'/';
 function toPath(h,lang=LANG){
   const [,page='',arg='']=h.split('/'); let p='';
   if(page){p=page+'/';
@@ -24,8 +24,8 @@ function curRoute(){
   if(!HOSTED||location.hash.startsWith('#/'))return location.hash;
   let rel=decodeURI(location.pathname); rel=rel.startsWith(BASE)?rel.slice(BASE.length):rel.replace(/^\//,'');
   const seg=rel.split('/').filter(x=>x&&x!=='index.html');
-  const lc=Object.keys(LANGS).find(c=>c!=='fa'&&c.toLowerCase()===seg[0]);
-  LANG=lc?(seg.shift(),lc):'fa';
+  const lc=Object.keys(LANGS).find(c=>c!=='en'&&c.toLowerCase()===seg[0]);
+  LANG=lc?(seg.shift(),lc):'en';
   let [page='',arg='']=seg;
   if(['model','engine','gearbox'].includes(page))arg=arg.split('-')[0];
   if(page==='models'&&arg)arg=encodeURIComponent(FAMILIES.find(f=>slug(f)===arg)||'');
@@ -283,12 +283,12 @@ if(HOSTED){
 const q=new URLSearchParams(location.search).get('lang');
 if(HOSTED){
   const saved=LANG;
-  if(location.hash.startsWith('#/'))history.replaceState(null,'',toPath(location.hash,LANGS[q]?q:'fa'));
+  if(location.hash.startsWith('#/'))history.replaceState(null,'',toPath(location.hash,LANGS[q]?q:'en'));
   else if(LANGS[q])history.replaceState(null,'',toPath(curRoute(),q));
   curRoute();
-  // the bare home address follows the visitor's last language; search engines see Persian there
-  if(LANG==='fa'&&location.pathname===BASE&&!LANGS[q]&&saved!=='fa'&&LANGS[saved]){LANG=saved;history.replaceState(null,'',toPath('#/'))}
+  // the bare home address follows the visitor's last language; search engines see English there
+  if(LANG==='en'&&location.pathname===BASE&&!LANGS[q]&&saved!=='en'&&LANGS[saved]){LANG=saved;history.replaceState(null,'',toPath('#/'))}
 }else if(LANGS[q])LANG=q;
-if(!LANGS[LANG])LANG='fa';
+if(!LANGS[LANG])LANG='en';
 document.querySelectorAll('img.wm').forEach(i=>i.src=window.WORDMARK);
 applyLang(); route();
