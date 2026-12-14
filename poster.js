@@ -12,6 +12,8 @@ const TEXT={
 };
 const T=k=>(TEXT[LANG]||TEXT.en)[k];
 const W=2000,H=2828,M=130;
+/* printed at the foot of every poster, so a shared poster leads back to the museum */
+const SITE_URL='aminsajedii.github.io/porsche-digital-museum';
 const SANS='"Porsche Next","Helvetica Neue",Vazirmatn,"SF Arabic",Arial,Tahoma,sans-serif';
 const COND='"Porsche Next","Arial Narrow","Helvetica Neue",Vazirmatn,"SF Arabic",Arial,sans-serif';
 const ICON='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="3" width="14" height="18"/><path d="M8 13l3-3 3 3 2-2"/><path d="M8 17h8"/></svg>';
@@ -84,7 +86,8 @@ function studio(x,a,d,rtl){
   text(x,d.years,E,nameY-176,{size:36,color:mute,align:ea,max:560});
   text(x,d.name,S,nameY,{size:150,weight:300,color:ink,align:sa});
   if(d.figs.length){x.fillStyle=line;x.fillRect(M,H-400,W-2*M,2);specs(x,d.figs,H-258,{rtl,ink,mute,rule:line});x.fillStyle=line;x.fillRect(M,H-150,W-2*M,2)}
-  text(x,d.credit,S,H-84,{size:26,color:'#9a9ca0',align:sa});
+  text(x,d.credit,S,H-84,{size:26,color:'#9a9ca0',align:sa,max:1060});
+  text(x,SITE_URL,E,H-84,{size:26,color:mute,align:ea,max:700});
 },
 function night(x,a,d,rtl){
   const bg='#0e0e12',ink='#fbfcff',mute='#afb0b3',line='#3a3b40';
@@ -99,7 +102,8 @@ function night(x,a,d,rtl){
   text(x,d.name,W/2,nameY,{size:156,weight:200,color:ink});
   x.fillStyle='#d5001c';x.fillRect(W/2-48,nameY+70,96,6);
   if(d.figs.length)specs(x,d.figs,H-270,{rtl,ink,mute,center:true,rule:line,weight:200});
-  text(x,d.credit,W/2,H-84,{size:26,color:'#6b6d70'});
+  text(x,d.credit,W/2,H-118,{size:26,color:'#6b6d70'});
+  text(x,SITE_URL,W/2,H-68,{size:26,color:mute});
 },
 function heritage(x,a,d,rtl){
   const paper='#efe9dc',ink='#1a1a1a',mute='#5e5a52',S=rtl?W-M:M,E=rtl?M:W-M,sa=rtl?'right':'left',ea=rtl?'left':'right';
@@ -123,6 +127,7 @@ function heritage(x,a,d,rtl){
   if(a.crest)x.drawImage(a.crest,rtl?W-M-cw:M,H-270,cw,cw*a.crest.height/a.crest.width);
   wordmark(x,a,rtl?W-M-520-(cw?cw+40:0):M+(cw?cw+40:0),H-190,520,ink);
   text(x,d.credit,E,H-140,{size:26,color:mute,align:ea,max:900});
+  text(x,SITE_URL,E,H-92,{size:26,color:ink,align:ea,max:900});
 }];
 
 /* ---------- window ---------- */
