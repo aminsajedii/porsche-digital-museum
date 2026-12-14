@@ -116,7 +116,7 @@ function model(id){
   const cols=m.kind==='road'?palette(m):[];
   const fig=[[m.ps,t('ps')],[m.acc,t('acc')],[m.vmax,t('vmax')]].filter(f=>f[0]);
   app.innerHTML=`<p class="crumbs"><a href="${back[0]}">${isRTL()?'→':'←'} <bdi>${esc(back[1])}</bdi></a></p><h1 dir="auto">${esc(tr(m.name))}</h1>
-  <p class="lead">${esc(years(m))}${m.gen?' · '+esc(tr(m.gen)):''}${m.note?' · '+esc(tr(m.note)):''}</p>
+  <div class="titlebar"><p class="lead">${esc(years(m))}${m.gen?' · '+esc(tr(m.gen)):''}${m.note?' · '+esc(tr(m.note)):''}</p>${shareButton()}</div>
   <div class="stage" id="stage"></div><p class="credit" id="cred"></p>
   <div class="chips" id="angles"></div><div class="strip" id="strip"></div>
   ${fig.length?`<div class="figures">${fig.map(f=>`<div><b>${esc(f[0])}</b><span>${f[1]}</span></div>`).join('')}</div>`:''}
@@ -126,6 +126,7 @@ function model(id){
   ${story(m.family)?`<h2>${t('story')(`<bdi>${esc(tr(m.family))}</bdi>`)}</h2><p class="story">${esc(story(m.family))}</p>`:''}
   <h2>${t('media')}</h2>${med.length?`<div class="grid">${med.map(mediaCard).join('')}</div>`:`<p class="lead">${t('noMedia')}</p>`}
   <div class="chips pager">${i>0?`<a class="chip" href="#/model/${sib[i-1].id}">${isRTL()?'→':'←'} <bdi>${esc(tr(sib[i-1].name))}</bdi></a>`:'<span></span>'}${i<sib.length-1?`<a class="chip" href="#/model/${sib[i+1].id}"><bdi>${esc(tr(sib[i+1].name))}</bdi> ${isRTL()?'←':'→'}</a>`:''}</div>`;
+  bindShare(app,`${SEO_UI[LANG]?.brand||'Porsche'} ${tr(m.name)} (${years(m)})`);
   bindMedia();
 
   let angle='', cur=0;
